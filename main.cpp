@@ -43,8 +43,6 @@ int main()
 		cout << "3.Exit\n";
 		cout << "Enter your choice: ";
 
-
-		
 			if (!(cin >> choice))
 			{
 				cout << "Invalid choice! Please choose 1 , 2 or 3.\n";
@@ -67,7 +65,7 @@ int main()
 			cout << "Enter your name: ";
 			cin.ignore(numeric_limits<streamsize>::max(), '\n');
 			getline(cin,name);
-			int playerindex = FindOrAddPlayer(players, playercount, name);
+			int playerindex = FindOrAddPlayer(players, playerCount, name);
 			if (playerindex != -1)
 			{
 				cout << "Player index:" << playerindex << endl;
