@@ -43,7 +43,7 @@ extern int playerCount;  // real value (7) is in data.cpp. how many players are 
 // Example: int findOrAddPlayer(string name);
 
 // Task 2 (main.cpp):
-
+int FindOrAddPlayer(player players[], int& count, string name);
 // Task 3 (word_guess.cpp):
 
 // Task 4 (hints.cpp):
