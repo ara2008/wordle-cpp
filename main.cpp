@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include <limits>
-#include <list.h>
+#include "list.h"
 using namespace std;
 int FindOrAddPlayer(player players[], int& count, string name)
 {
@@ -31,8 +31,6 @@ int FindOrAddPlayer(player players[], int& count, string name)
 }
 int main()
 {
-	player players[14];
-	int playercount = 7;
 	int choice;
 	cout
 		<< "                                                      ================\n"
@@ -91,5 +89,4 @@ int main()
 		}
 	}
 }
-
 
