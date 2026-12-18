@@ -46,10 +46,8 @@ extern int playerCount;  // real value (7) is in data.cpp. how many players are 
 int FindOrAddPlayer(player players[], int& count, string name);
 // Task 3 (word_guess.cpp):
 
-// Task 4 (game.cpp):
-bool generateHint(string guess, string secretword, char hint[5]);
-
-bool isValidWord(string guess);
+// Task 4 (hints.cpp):
+bool generateHint(string guess, string secretword, char hint[6]);
 
 
 // Task 5 (game.cpp):

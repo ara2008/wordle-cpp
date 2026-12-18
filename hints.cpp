@@ -25,7 +25,8 @@ bool isValidWord(string guess) {
 
 
 
-bool generateHint(string guess, string secretword, char hint[5]) {
+bool generateHint(string guess, string secretword, char hint[6]) {
+    hint[5] = '\0'; // Null-terminate the hint string
     for (int i = 0; i < 5; i++){
         hint[i] = '-';
         guess[i] = static_cast<char>(toupper(static_cast<unsigned char>(guess[i])));
@@ -52,7 +53,6 @@ bool generateHint(string guess, string secretword, char hint[5]) {
             freq[guess[j] - 'A']--;
         }
     }
-
 
     return true;
     }
