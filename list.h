@@ -53,4 +53,6 @@ bool generateHint(string guess, string secretword, char hint[6]);
 // Task 5 (game.cpp):
 
 // Task 6 (ranking.cpp):
+void updatePlayer(player& p, const game& g);
+void showRanking(player arr[], int count);
 
