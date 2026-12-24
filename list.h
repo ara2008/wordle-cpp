@@ -45,13 +45,16 @@ extern int playerCount;  // real value (7) is in data.cpp. how many players are 
 // Task 2 (main.cpp):
 int FindOrAddPlayer(player players[], int& count, string name);
 // Task 3 (word_guess.cpp):
-
+bool ask_difficulty();
+string pick_Secret_Word(bool hard);
+bool validate_guess(string& guess);
 // Task 4 (hints.cpp):
 bool generateHint(string guess, string secretword, char hint[6]);
-
+bool isValidWord(string guess);
 
 // Task 5 (game.cpp):
-
+void playGame(player players[], int index);
+void displayBoard(const game& g);
 // Task 6 (ranking.cpp):
 void updatePlayer(player& p, const game& g);
 void showRanking(player arr[], int count);
