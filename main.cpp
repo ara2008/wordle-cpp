@@ -2,6 +2,8 @@
 #include <string>
 #include <limits>
 #include "list.h"
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 int FindOrAddPlayer(player players[], int& count, string name)
 {
@@ -31,6 +33,7 @@ int FindOrAddPlayer(player players[], int& count, string name)
 }
 int main()
 {
+	srand(time(0)); // so the word is different every run
 	int choice;
 	cout
 		<< "                                                      ================\n"
@@ -68,14 +71,13 @@ int main()
 			int playerindex = FindOrAddPlayer(players, playerCount, name);
 			if (playerindex != -1)
 			{
-				cout << "Player index:" << playerindex << endl;
-				cout << "Game would start here!\n";
+				playGame(players, playerindex);
 			}
 			break;
 		}
 		case 2:
 		{
-			cout << "Ranking list would appear here.\n";
+			showRanking(players, playerCount);
 			break;
 		}
 		case 3:
