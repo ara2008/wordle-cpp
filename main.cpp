@@ -34,6 +34,7 @@ int FindOrAddPlayer(player players[], int& count, string name)
 int main()
 {
 	srand(time(0)); // so the word is different every run
+	loadPlayers(players, playerCount); 
 	int choice;
 	cout
 		<< "                                                      ================\n"
@@ -73,6 +74,7 @@ int main()
 			if (playerindex != -1)
 			{
 				playGame(players, playerindex);
+				savePlayers(players, playerCount); 
 			}
 			break;
 		}
@@ -83,6 +85,7 @@ int main()
 		}
 		case 3:
 		{
+			savePlayers(players, playerCount); 
 			cout << "Thanks for playing!\n";
 			return 0;
 		}

@@ -64,3 +64,6 @@ int calculateScore(const game& g);
 void updatePlayer(player& p, const game& g);
 void showRanking(player arr[], int count);
 
+//(player_io.cpp):
+void savePlayers(player players[], int count);
+void loadPlayers(player players[], int& count);
