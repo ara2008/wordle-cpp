@@ -56,6 +56,7 @@ int main()
 			if (choice > 3 || choice < 1)
 			{
 				cout << "Invalid choice! Please choose 1 , 2 or 3.\n";
+				    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 				continue;
 			}
 		

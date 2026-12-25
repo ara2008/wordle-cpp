@@ -49,9 +49,6 @@ string pick_Secret_Word(bool hard)
 	return words[rand() % 100].text;
 }
 
-// Checks the player's guess. If it is valid, it is turned into UPPERCASE
-// (the & means the real guess changes, not a copy) and true is returned.
-// If it is invalid, a message is shown and false is returned (no attempt should be used).
 
 bool isValidWord(string guess) {
     ifstream file("valid_words.txt");
@@ -71,6 +68,11 @@ bool isValidWord(string guess) {
 
     return false;
 }
+
+
+// Checks the player's guess. If it is valid, it is turned into UPPERCASE
+// (the & means the real guess changes, not a copy) and true is returned.
+// If it is invalid, a message is shown and false is returned (no attempt should be used).
 
 bool validate_guess(string& guess)
 {

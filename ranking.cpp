@@ -5,7 +5,7 @@
 // Task 6: scoring, updating a player, and the ranking table
 
 // Points earned for one finished game (0 if the game was lost)
-static int calculateScore(const game& g) {
+int calculateScore(const game& g) {
     if (g.status != 1)
         return 0;
     int score = (7 - g.attempts) * 10;

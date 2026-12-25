@@ -32,7 +32,7 @@ void displayBoard(const game& g)
 // plays one full game
 void playGame(player players[], int index)   // index = which player is playing
 {
-    game g;                                   // holds everything about this game
+    game g{};                                   // holds everything about this game
     g.hard = ask_difficulty();                // false = easy, true = hard
     g.secretword = pick_Secret_Word(g.hard);  // random word
     g.attempts = 0;                           // no guesses yet
@@ -76,14 +76,7 @@ void playGame(player players[], int index)   // index = which player is playing
 
     if (g.status == 1)
     {
-        int score = (7 - g.attempts) * 10;    // less tries = more points
-
-        if (g.hard)
-        {
-            score = score * 2;                // hard mode is double
-        }
-
-        cout << "You won! Score: " << score << "\n\n";
+        cout << "You won! Score: " << calculateScore(g) << "\n\n";
     }
     else
     {
