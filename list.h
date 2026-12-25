@@ -67,3 +67,6 @@ void showRanking(player arr[], int count);
 //(player_io.cpp):
 void savePlayers(player players[], int count);
 void loadPlayers(player players[], int& count);
+
+//(word_io.cpp):
+void loadWords(word words[], int size);

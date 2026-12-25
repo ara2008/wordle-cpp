@@ -35,6 +35,7 @@ int main()
 {
 	srand(time(0)); // so the word is different every run
 	loadPlayers(players, playerCount); 
+	loadWords(words, 200);
 	int choice;
 	cout
 		<< "                                                      ================\n"
