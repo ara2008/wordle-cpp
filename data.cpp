@@ -46,13 +46,13 @@ word words[200] = {
 };
 //true ya3ny hard, false ya3ny easy
 player players[14] = {
-    {1, "seif ahmed",        170, 160, 10, 7200, 25},
-    {2, "kirollos sherif",    60,  30, 30,  900,  2},
-    {3, "abdelrahman fahmy",  70,   1, 69,   20,  0},
-    {4, "abdelrahman ezzat",  50,  16, 34,  480,  1},
-    {5, "abdelrahman adel",   30,   7, 23,  170,  0},
-    {6, "mazen walid",        20,  14,  6,  490,  3},
-    {7, "mohamed tarek",      25,   6, 19,  120,  0}
+    {1, "Seif Ahmed",        170, 160, 10, 7200, 25},
+    {2, "Kirollos Ashraf",    60,  30, 30,  900,  2},
+    {3, "Abdel Rahman Fahmy",  70,   1, 69,   20,  0},
+    {4, "Abdelrahman Ezzat",  50,  16, 34,  480,  1},
+    {5, "Abdelrahman Adel",   30,   7, 23,  170,  0},
+    {6, "Mazen Waleed",        67,  67,  0,  670,  0},
+    {7, "Mohamed Tarek",      25,   6, 19,  120,  0}
     // slots 7-13 stay empty for new players
     // the array goes in this order: player number, name, games played, games won, games lost, total score, current streak
 };
