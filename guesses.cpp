@@ -1,10 +1,11 @@
 #include <iostream>
-#include <ctime>
 #include <cstdlib>
 #include <string>
 #include <limits>
 #include "list.h"
 #include <cctype>
+#include <fstream>
+
 using namespace std;
 
 // IMPORTANT: call srand(time(0)); ONCE at the start of main(), not here.
@@ -51,6 +52,26 @@ string pick_Secret_Word(bool hard)
 // Checks the player's guess. If it is valid, it is turned into UPPERCASE
 // (the & means the real guess changes, not a copy) and true is returned.
 // If it is invalid, a message is shown and false is returned (no attempt should be used).
+
+bool isValidWord(string guess) {
+    ifstream file("valid_words.txt");
+
+    if (!file.is_open()) {
+        cout << "Error opening dictionary!\n";
+        return false;
+    }
+
+    string word;
+
+    while (file >> word) {
+        if (word == guess) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 bool validate_guess(string& guess)
 {
 	if (guess.length() != 5)
@@ -73,7 +94,7 @@ bool validate_guess(string& guess)
 		guess[i] = toupper(static_cast<unsigned char>(guess[i]));
 	}
 
-	if (!isValidWord(guess))   // Task 4's dictionary check (valid_words.txt)
+	if (!isValidWord(guess))  
 	{
 		cout << "That word is not in the word list.\n";
 		return false;
