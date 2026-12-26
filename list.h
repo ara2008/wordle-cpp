@@ -32,6 +32,8 @@ string secretword;
 char guesses[6][6];
 char colour[6][6];//colour of the letter after an attempted guess, G=green, Y=yellow,"-" = grey, example: colour[1][4]=G ma3nah el guess el tany(guess[1] ya3ny) 7arf rakam 4+1 is green, also colour[ay 7aga][5] is just "\0" 3shan da string bardo fa lazem 7aga tewa2afo
 int attempts;
+bool hinted[5] = {false};
+int hintsUsed; //max = 2
 int status;//0=still playing, 1= won, -1=lost, 8ayar law 3aoz
 bool hard;//true=hard, false=easy
 };
@@ -64,3 +66,9 @@ int calculateScore(const game& g);
 void updatePlayer(player& p, const game& g);
 void showRanking(player arr[], int count);
 
+//(player_io.cpp):
+void savePlayers(player players[], int count);
+void loadPlayers(player players[], int& count);
+
+//(word_io.cpp):
+void loadWords(word words[], int size);

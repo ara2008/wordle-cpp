@@ -39,6 +39,7 @@ void playGame(player players[], int index)   // index = which player is playing
     g.status = 0;                             // 0 = still playing, 1 = won, -1 = lost
 
     cout << "G = right spot, Y = wrong spot, - = not in word\n";
+    cout << "Enter ? at any time to request a hint (maximum 2 hints, 5 points each).\n";
 
     while (g.status == 0)                     // keep going until win or lose
     {
@@ -49,6 +50,51 @@ void playGame(player players[], int index)   // index = which player is playing
         {
             return;
         }
+
+        if (guess == "?")
+        {
+            if (g.hintsUsed >= 2)
+            {
+                cout << "No hints left!\n";
+                continue;
+            }            
+            bool revealed[5] = {false};
+            for (int j = 0; j < 5; j++){
+                revealed[j] = g.hinted[j];
+            }
+            for (int i = 0; i < g.attempts; i++){
+                for (int j = 0; j < 5; j++)
+                {
+                    if (g.colour[i][j] == 'G')
+                    {
+
+                        revealed[j] = true;
+                    }
+
+                }
+            }
+            if (!revealed[0] || !revealed[1] || !revealed[2] || !revealed[3] || !revealed[4])
+            {
+                while (true){
+                    int r = rand() % 5;
+                    if (!revealed[r]){
+                        cout << "Hint: letter " << r+1 << " is " << g.secretword[r] << "\n";
+                        g.hinted[r] = true;
+                        revealed[r] = true;
+                        g.hintsUsed++;
+                        break;
+                    }
+                }
+
+                
+            }
+            else{
+                cout << "All letters already revealed!\n";
+            }
+
+            continue;
+        }
+
 
         if (!validate_guess(guess))           // bad guess, ask again (no attempt used)
         {
