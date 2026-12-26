@@ -11,7 +11,7 @@ int calculateScore(const game& g) {
     int score = (7 - g.attempts) * 10;
     if (g.hard)
         score *= 2;
-    return score;
+    return (score-g.hintsUsed * 5);  // subtract 5 points for each hint used
 }
 
 // Called by Task 5 when a game ends. p is passed by reference so the real player changes.
